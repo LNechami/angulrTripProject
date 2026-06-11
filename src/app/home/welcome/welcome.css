@@ -1,0 +1,45 @@
+.welcome-container {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 40px;
+  margin: 20px auto;
+  max-width: 800px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2f5;
+  transition: transform 0.3s ease;
+}
+
+.welcome-container:hover {
+  transform: translateY(-2px);
+}
+
+.welcome-container h2 {
+  color: #1a73e8; 
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.welcome-container p {
+  color: #5f6368; 
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.welcome-container p:last-child {
+  color: #1a73e8;
+  font-weight: 600;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px dashed #e8f0fe;
+}
+
+.welcome-message h1 {
+  font-size: 1.6rem;
+  color: #2c3e50;
+  margin: 0;
+  font-weight: 600;
+}

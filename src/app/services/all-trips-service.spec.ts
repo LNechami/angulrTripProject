@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AllTrips } from './all-trips';
+import { AllTripsService } from './all-trips-service';
 
-describe('AllTrips', () => {
-  let service: AllTrips;
+describe('AllTripsService', () => {
+  let service: AllTripsService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(AllTrips);
+    service = TestBed.inject(AllTripsService);
   });
 
   it('should be created', () => {

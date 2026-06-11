@@ -29,6 +29,7 @@ export class Login {
 
   onSubmitForm() {
     console.log('Form submitted with values:', this.loginForm.value);
+    //בהערה עד שיסתדר הלוגין
     // if (this.loginForm.valid) {
     //   const usernameValue = this.loginForm.value.username || '';
     //   const passwordValue = this.loginForm.value.password || '';

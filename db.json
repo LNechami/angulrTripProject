@@ -173,6 +173,28 @@
       "tripId": 1,
       "userId": 1,
       "people": 3
+    },
+    {
+      "tripId": "2",
+      "passengers": 1,
+      "id": "NuG7s6N6pGI"
+    },
+    {
+      "tripId": "1",
+      "passengers": 1,
+      "id": "BipgTEHg5gc"
+    },
+    {
+      "tripId": "5",
+      "passengers": 1,
+      "id": "Bij6roSy2-4"
+    },
+    {
+      "tripId": 1,
+      "userId": null,
+      "people": 1,
+      "id": "kgndV2vjcc0"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

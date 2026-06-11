@@ -1,1 +1,32 @@
-<p>all-trips works!</p>
+<div class="all-trips-container">
+
+    <div class="filter-section">
+        <input type="text" [(ngModel)]="filterDestination" placeholder="Filter by destination">
+        <input type="date" [(ngModel)]="filterDate">
+        <input type="number" [(ngModel)]="filterPrice" placeholder="Max Price">
+
+        <select [(ngModel)]="sortBy">
+            <option value="">Sort by...</option>
+            <option value="priceAsc">Price: from low to high</option>
+            <option value="priceDesc">Price: from high to low</option>
+            <option value="date">Date</option>
+            <option value="dateAndPrice">Date & Price (Combined)</option>
+        </select>
+    </div>
+
+    <div class="trips-grid">
+        @for (trip of filteredTrips(); track trip.id) {
+        <div class="trip-card">
+            <img [src]="trip.image" [alt]="trip.name" class="trip-img">
+            <h3>{{ trip.name }}</h3>
+            <p><strong>target:</strong> {{ trip.destination }}</p>
+
+            <button [routerLink]="['/home/trip-details', trip.id]">Viewing the trip</button>
+        </div>
+        } @empty {
+        <div class="no-trips">
+            <p>No trips were found that match the requested filter.</p>
+        </div>
+        }
+    </div>
+</div>

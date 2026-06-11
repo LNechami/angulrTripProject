@@ -1,1 +1,20 @@
-<p>my-trips works!</p>
+<div class="my-trips-container">
+  <h2 class="page-title">My travels🎒</h2>
+
+  <div class="trips-grid">
+    @for (trip of myTrips(); track trip.id) {
+      <div class="trip-card">
+        <img [src]="trip.image" [alt]="trip.name" class="trip-img">
+        <h3>{{ trip.name }}</h3>
+        <p><strong>יעד:</strong> {{ trip.destination }}</p>
+        <p><strong>תאריך:</strong> {{ trip.startDate }}</p>
+        
+        <button [routerLink]="['/home/trip-details', trip.id]">Viewing the trip</button>
+      </div>
+    } @empty {
+      <div class="no-trips-message">
+        <p>You haven't signed up for any trips yet. It's time to look for a new trip in "All Trips"! ✨</p>
+      </div>
+    }
+  </div>
+</div>
