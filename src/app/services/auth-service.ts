@@ -21,15 +21,30 @@ export class AuthService {
       const user = users.find(u => u.name === username && u.password === password);
 
       if (user) {
-        this.currentUser = user; 
+        this.currentUser = user;
+        localStorage.setItem('currentUser', JSON.stringify(user));
         this.router.navigate(['/home']); 
-      }//  else {
-      //   onLoginFailed(); 
-      // }
+      } else {
+        onLoginFailed();
+      }
     });
   }
 
   getCurrentUser() {
-    return this.currentUser;
+    if (this.currentUser) {
+      return this.currentUser;
+    }
+
+    const storedUser = localStorage.getItem('currentUser');
+    if (storedUser) {
+      try {
+        this.currentUser = JSON.parse(storedUser);
+        return this.currentUser;
+      } catch {
+        return null;
+      }
+    }
+
+    return null;
   }
 }

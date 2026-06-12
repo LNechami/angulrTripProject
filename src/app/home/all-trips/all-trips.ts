@@ -3,10 +3,12 @@ import { AllTripsService } from '../../services/all-trips-service';
 import { Trip } from '../../models/trip.model';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { Admin } from '../admin/admin';
 
 @Component({
   selector: 'app-all-trips',
-  imports: [FormsModule, RouterModule],
+  standalone: true,
+  imports: [FormsModule, RouterModule, Admin],
   templateUrl: './all-trips.html',
   styleUrl: './all-trips.css',
 })
@@ -19,6 +21,13 @@ export class AllTrips implements OnInit {
   filterDate = signal<string>('');
   filterPrice = signal<number | null>(null);
   sortBy = signal<string>('');
+
+  loadTrips(): void {
+    this.tripsService.getTrips().subscribe({
+      next: (data) => this.allTrips.set(data),
+      error: (err) => console.error('Error loading trips', err)
+    });
+  }
 
   filteredTrips = computed(() => {
     let result = [...this.allTrips()];
@@ -65,9 +74,10 @@ export class AllTrips implements OnInit {
   });
 
   ngOnInit(): void {
-    this.tripsService.getTrips().subscribe({
-      next: (data) => this.allTrips.set(data),
-      error: (err) => console.error('Error loading trips', err)
-    });
+    this.loadTrips();
+  }
+
+  onTripChanged(): void {
+    this.loadTrips();
   }
 }

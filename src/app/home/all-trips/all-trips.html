@@ -22,6 +22,7 @@
             <p><strong>target:</strong> {{ trip.destination }}</p>
 
             <button [routerLink]="['/home/trip-details', trip.id]">Viewing the trip</button>
+            <app-admin [trip]="trip" (tripChanged)="onTripChanged()"></app-admin>
         </div>
         } @empty {
         <div class="no-trips">

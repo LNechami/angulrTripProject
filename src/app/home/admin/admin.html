@@ -1,0 +1,39 @@
+@if (isAdmin()) {
+  <div class="admin-buttons-container">
+    <button class="btn-edit" (click)="onEdit()">עריכה</button>
+    <button class="btn-delete" (click)="onDelete()">מחיקה</button>
+  </div>
+}
+
+@if (showEditForm) {
+  <div class="edit-modal-backdrop">
+    <div class="edit-modal-content">
+      <h3>Editing a trip: {{ trip.name }}</h3>
+      
+      <div class="form-group">
+        <label>Trip name:</label>
+        <input [(ngModel)]="editedTrip.name" />
+      </div>
+
+      <div class="form-group">
+        <label>Destination:</label>
+        <input [(ngModel)]="editedTrip.destination" />
+      </div>
+
+      <div class="form-group">
+        <label>Price ($):</label>
+        <input type="number" [(ngModel)]="editedTrip.price" />
+      </div>
+
+      <div class="form-group">
+        <label>Description:</label>
+        <textarea [(ngModel)]="editedTrip.description"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-save" (click)="saveEdit()">Save Changes</button>
+        <button class="btn-cancel" (click)="showEditForm = false">Cancel</button>
+      </div>
+    </div>
+  </div>
+}

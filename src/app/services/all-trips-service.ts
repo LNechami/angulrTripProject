@@ -18,4 +18,16 @@ export class AllTripsService {
     return this.http.get<Trip>(`${this.apiUrl}/${id}`);
   }
 
+  updateTrip(id: string, trip: Partial<Trip>): Observable<Trip> {
+    return this.http.patch<Trip>(`${this.apiUrl}/${id}`, trip);
+  }
+
+  deleteTrip(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  addTrip(trip: Omit<Trip, 'id'>): Observable<Trip> {
+    return this.http.post<Trip>(this.apiUrl, trip);
+  }
+
 }

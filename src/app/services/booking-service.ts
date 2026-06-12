@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable,map } from 'rxjs';
 import { Booking } from '../models/booking.model';
 
 @Injectable({
@@ -22,5 +22,13 @@ export class BookingService {
 
   deleteBooking(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  hasBookingsForTrip(tripId: number): Observable<boolean> {
+    return this.getBookings().pipe(
+      map((bookings: any[]) => {
+        return bookings.some(b => Number(b.tripId) === Number(tripId));
+      })
+    );
   }
 }
